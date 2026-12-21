@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=420">
+<title>FoE Rechner</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="icons/icon128.png" alt="foepro" width="34" height="34">
+      <span class="logo-text">FoE Rechner</span>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="calc">Rechner</button>
+      <button class="tab" data-tab="snipe">Snipe-Check</button>
+    </div>
+  </header>
+
+  <!-- Förder-Rechner -->
+  <div class="panel active" id="panel-calc">
+    <div class="row">
+      <label for="lb-select">Legendäres Gebäude</label>
+      <div class="search-wrap">
+        <input type="text" id="lb-search" class="input" placeholder="Suchen…" autocomplete="off">
+        <select id="lb-select" class="input"></select>
+      </div>
+    </div>
+    <div class="row row-inline">
+      <div class="field">
+        <label for="lb-level">Stufe</label>
+        <div class="stepper">
+          <button class="step-btn" id="level-down">−</button>
+          <input type="number" id="lb-level" class="input input-num" value="10" min="1" max="500">
+          <button class="step-btn" id="level-up">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="arc-bonus">Arche-Bonus %</label>
+        <input type="number" id="arc-bonus" class="input input-num" value="90" min="0" max="200" step="1">
+      </div>
+    </div>
+    <div class="factor-row">
+      <label>Faktor</label>
+      <div class="factor-chips">
+        <button class="chip" data-factor="1.85">1,85</button>
+        <button class="chip active" data-factor="1.9">1,90</button>
+        <button class="chip" data-factor="1.92">1,92</button>
+        <button class="chip" data-factor="1.95">1,95</button>
+        <button class="chip" data-factor="2.0">2,00</button>
+      </div>
+    </div>
+
+    <div class="result-card" id="result-card" style="display:none">
+      <div class="summary-row">
+        <div class="summary-item">
+          <span class="summary-label">Gesamt-FP</span>
+          <span class="summary-value" id="total-fp">0</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Eigenanteil</span>
+          <span class="summary-value" id="own-fp">0</span>
+        </div>
+      </div>
+      <table class="place-table">
+        <thead>
+          <tr>
+            <th>Platz</th>
+            <th>Basis</th>
+            <th>Kosten</th>
+            <th>Sichern</th>
+            <th class="col-reward">Gewinn</th>
+          </tr>
+        </thead>
+        <tbody id="place-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Snipe-Check -->
+  <div class="panel" id="panel-snipe">
+    <div class="row">
+      <label for="snipe-lb">Legendäres Gebäude</label>
+      <select id="snipe-lb" class="input"></select>
+    </div>
+    <div class="row row-inline">
+      <div class="field">
+        <label for="snipe-level">Stufe</label>
+        <input type="number" id="snipe-level" class="input input-num" value="10" min="1" max="500">
+      </div>
+      <div class="field">
+        <label for="snipe-paid">Bereits eingezahlt</label>
+        <input type="number" id="snipe-paid" class="input input-num" value="0" min="0">
+      </div>
+    </div>
+    <div class="row">
+      <label for="snipe-arc">Dein Arche-Bonus %</label>
+      <input type="number" id="snipe-arc" class="input input-num" value="90" min="0" max="200" step="1">
+    </div>
+    <div class="row">
+      <label>Aktuelle FP auf Plätzen (P1–P5)</label>
+      <div class="holder-inputs" id="holder-inputs">
+        <input type="number" class="input input-sm" data-place="1" placeholder="P1" min="0">
+        <input type="number" class="input input-sm" data-place="2" placeholder="P2" min="0">
+        <input type="number" class="input input-sm" data-place="3" placeholder="P3" min="0">
+        <input type="number" class="input input-sm" data-place="4" placeholder="P4" min="0">
+        <input type="number" class="input input-sm" data-place="5" placeholder="P5" min="0">
+      </div>
+    </div>
+
+    <div class="result-card" id="snipe-result" style="display:none">
+      <div class="summary-row">
+        <div class="summary-item">
+          <span class="summary-label">Gesamt</span>
+          <span class="summary-value" id="snipe-total">0</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Offen</span>
+          <span class="summary-value" id="snipe-rest">0</span>
+        </div>
+      </div>
+      <table class="place-table">
+        <thead>
+          <tr>
+            <th>Platz</th>
+            <th>Basis</th>
+            <th>Nötig</th>
+            <th class="col-reward">Gewinn</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="snipe-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Kopiert!</div>
+
+  <footer class="footer">
+    <a href="https://foepro.de/" target="_blank" rel="noopener" class="footer-link">
+      foepro.de – Alle Rechner, LB-Tabellen & Guides
+    </a>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="calc.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

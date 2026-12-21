@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "FoE Rechner – LB-Kosten & Förder-Rechner",
+  "short_name": "FoE Rechner",
+  "version": "1.0.1",
+  "default_locale": "de",
+  "description": "Forge of Empires LB-Rechner: FP-Kosten, Mäzen-Plätze, Eigenanteil und Snipe-Check für alle 49 Legendären Gebäude. Kostenlos.",
+  "homepage_url": "https://foepro.de/",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "FoE Rechner – LB-Kosten"
+  },
+  "permissions": [],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "foerechner@foepro.de",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}
