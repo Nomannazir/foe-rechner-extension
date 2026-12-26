@@ -8,8 +8,10 @@ The interface is in German, since that's who I built it for.
 
 ## Install
 
-- Chrome / Brave / Edge: [Chrome Web Store](https://chromewebstore.google.com/detail/cndijoffdmfhedadcjeaeoohfmjeaimb)
-- Firefox and Edge Add-ons: in review
+- Chrome / Brave: [Chrome Web Store](https://chromewebstore.google.com/detail/cndijoffdmfhedadcjeaeoohfmjeaimb)
+- Edge: [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hgnipempncblfjfndpjimihfkcejcadc)
+- Firefox: [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/foe-rechner/)
+- Opera: in review
 
 Or load it unpacked: clone this repo, open `chrome://extensions`, turn on developer mode and choose "Load unpacked".
 
